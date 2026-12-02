@@ -1,0 +1,26 @@
+BLERNOTÍCIAS 1.0 — EDITOR DE NOTÍCIAS
+
+ARQUIVOS
+- index.html: editor visual, incluindo CSS e JavaScript.
+- assets/: imagens usadas nos botões e no editor de capas. Mantenha a pasta ao lado de index.html, sem mudar os nomes.
+- server.py: servidor simples em Python, útil para testes locais, incluindo a rota de revisão de texto.
+
+COMO TESTAR LOCALMENTE
+1. Extraia o ZIP sem alterar a estrutura das pastas.
+2. Com Python 3 instalado, abra um terminal na pasta BlerNoticias-1.0 e execute:
+   python3 server.py
+3. Abra http://localhost:3000 no navegador do mesmo computador.
+
+O servidor de teste escuta em todas as interfaces de rede. Não o exponha à internet como servidor de produção. Na hospedagem, use o servidor web e a proteção de acesso normais do painel.
+
+INSTALAÇÃO NO PAINEL
+Este pacote é um editor independente; ainda NÃO está integrado ao sistema de notícias ou às contas do fã-site. O desenvolvedor pode publicar index.html e a pasta assets em um diretório protegido pelo login do painel e acessá-lo pela URL correspondente. A exportação produz HTML para uso manual no editor existente; não publica notícias nem envia arquivos ao servidor. A compatibilidade do HTML gerado com o editor e o site reais deve ser testada, especialmente imagens incorporadas, estilos e player de áudio.
+
+A revisão ortográfica opcional exige uma rota POST /api/revisar-texto na raiz do domínio, como implementada no server.py de teste. Se o painel usar PHP ou outro servidor sem essa rota, essa função não funcionará até ser integrada pelo desenvolvedor. O texto é enviado ao serviço público LanguageTool apenas após consentimento do usuário; revise as políticas e limites do serviço antes de ativá-lo em produção. As demais funções não precisam dessa rota.
+
+DADOS E CUIDADOS
+- Rascunhos ficam no navegador e são específicos do domínio e do navegador. Trocar de domínio ou limpar dados do navegador pode fazer o rascunho desaparecer. Exporte e mantenha cópias.
+- Imagens enviadas podem aumentar o HTML. Para áudio, prefira link HTTPS direto e público do MP3 hospedado externamente; verifique disponibilidade e compatibilidade no site. Arquivos de áudio antigos incorporados podem deixar o HTML muito grande.
+- A importação de HTML é conservadora e remove scripts e alguns recursos. Revise o resultado.
+- A prévia do site é uma simulação; confirme aparência e funcionamento no site real.
+- Para disponibilizar a ferramenta a toda a equipe de forma integrada (salvamento no servidor, permissões e publicação), será necessário desenvolvimento adicional no sistema do fã-site.
